@@ -1,0 +1,480 @@
+/* =============================================
+   Reset & Base
+   ============================================= */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --blue-50:  #EFF6FF;
+  --blue-100: #DBEAFE;
+  --blue-200: #BFDBFE;
+  --blue-400: #60A5FA;
+  --blue-500: #3B82F6;
+  --blue-600: #2563EB;
+  --blue-700: #1D4ED8;
+  --blue-900: #1E3A5F;
+
+  --white:    #FFFFFF;
+  --gray-50:  #F8FAFC;
+  --gray-400: #94A3B8;
+  --gray-600: #475569;
+  --gray-800: #1E293B;
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-full: 9999px;
+
+  --shadow-card: 0 4px 24px rgba(37, 99, 235, 0.10);
+  --shadow-btn:  0 4px 16px rgba(37, 99, 235, 0.35);
+
+  --font: 'Noto Sans KR', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font);
+  background-color: var(--blue-50);
+  color: var(--gray-800);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* =============================================
+   공통 컴포넌트
+   ============================================= */
+.btn {
+  display: inline-block;
+  padding: 14px 32px;
+  border-radius: var(--radius-full);
+  font-family: var(--font);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+  border: none;
+  text-align: center;
+}
+
+.btn:active {
+  transform: scale(0.97);
+  opacity: 0.9;
+}
+
+.btn--primary {
+  background: var(--blue-600);
+  color: var(--white);
+  box-shadow: var(--shadow-btn);
+}
+
+.btn--primary:hover {
+  background: var(--blue-700);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.45);
+  transform: translateY(-2px);
+}
+
+.btn--white {
+  background: var(--white);
+  color: var(--blue-600);
+  box-shadow: 0 4px 16px rgba(255, 255, 255, 0.3);
+}
+
+.btn--white:hover {
+  background: var(--blue-50);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(255, 255, 255, 0.4);
+}
+
+.section-label {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--blue-600);
+  background: var(--blue-100);
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  margin-bottom: 12px;
+}
+
+.section-label--light {
+  color: var(--blue-200);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.section-title {
+  font-size: 26px;
+  font-weight: 900;
+  color: var(--gray-800);
+  line-height: 1.35;
+}
+
+/* =============================================
+   페이드인 애니메이션
+   ============================================= */
+.fade-in {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =============================================
+   Hero 섹션
+   ============================================= */
+.hero {
+  position: relative;
+  background: linear-gradient(160deg, #2563EB 0%, #1E40AF 55%, #1D4ED8 100%);
+  color: var(--white);
+  padding: 72px 28px 60px;
+  overflow: hidden;
+  text-align: center;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -60px;
+  right: -60px;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -80px;
+  left: -40px;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.hero__badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--blue-200);
+  background: rgba(255, 255, 255, 0.12);
+  padding: 5px 14px;
+  border-radius: var(--radius-full);
+  margin-bottom: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.hero__title {
+  font-size: 32px;
+  font-weight: 900;
+  line-height: 1.3;
+  margin-bottom: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.hero__title .highlight {
+  color: #93C5FD;
+  position: relative;
+}
+
+.hero__title .highlight::after {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: rgba(147, 197, 253, 0.25);
+  border-radius: 3px;
+  z-index: -1;
+}
+
+.hero__desc {
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.88);
+  margin-bottom: 32px;
+  position: relative;
+  z-index: 1;
+}
+
+.hero__desc strong {
+  color: var(--white);
+  font-weight: 700;
+}
+
+.hero .btn--primary {
+  background: var(--white);
+  color: var(--blue-600);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  position: relative;
+  z-index: 1;
+  font-size: 15px;
+  padding: 14px 36px;
+}
+
+.hero .btn--primary:hover {
+  background: var(--blue-50);
+  transform: translateY(-2px);
+}
+
+.hero__scroll-hint {
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  opacity: 0.5;
+  position: relative;
+  z-index: 1;
+}
+
+.hero__scroll-hint span {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+.scroll-arrow {
+  width: 20px;
+  height: 20px;
+  border-right: 2px solid var(--white);
+  border-bottom: 2px solid var(--white);
+  transform: rotate(45deg);
+  animation: bounce 1.6s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: rotate(45deg) translateY(0); }
+  50%       { transform: rotate(45deg) translateY(5px); }
+}
+
+/* =============================================
+   Topics 섹션
+   ============================================= */
+.topics {
+  padding: 56px 20px 48px;
+  background: var(--blue-50);
+}
+
+.topics__header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 28px 24px;
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--blue-100);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 32px rgba(37, 99, 235, 0.18);
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--blue-500), var(--blue-400));
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.card__icon {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 16px;
+}
+
+.card__icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.card__number {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--blue-400);
+  margin-bottom: 6px;
+}
+
+.card__title {
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--gray-800);
+  margin-bottom: 4px;
+  line-height: 1.3;
+}
+
+.card__subtitle {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--blue-600);
+  margin-bottom: 14px;
+}
+
+.card__desc {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--gray-600);
+  line-height: 1.75;
+  margin-bottom: 18px;
+}
+
+.card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.tag {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--blue-600);
+  background: var(--blue-50);
+  border: 1px solid var(--blue-200);
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+}
+
+/* =============================================
+   Coffee Chat CTA 섹션
+   ============================================= */
+.coffee-chat {
+  background: linear-gradient(150deg, #1D4ED8 0%, #2563EB 50%, #3B82F6 100%);
+  padding: 60px 28px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.coffee-chat::before {
+  content: '';
+  position: absolute;
+  top: -80px;
+  left: -60px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.coffee-chat::after {
+  content: '';
+  position: absolute;
+  bottom: -60px;
+  right: -40px;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.coffee-chat__inner {
+  position: relative;
+  z-index: 1;
+}
+
+.coffee-chat__icon {
+  font-size: 44px;
+  margin-bottom: 16px;
+  display: block;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.15));
+}
+
+.coffee-chat__title {
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--white);
+  line-height: 1.35;
+  margin-bottom: 16px;
+  margin-top: 8px;
+}
+
+.coffee-chat__desc {
+  font-size: 15px;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.88);
+  line-height: 1.8;
+  margin-bottom: 32px;
+}
+
+.coffee-chat .btn--white {
+  font-size: 16px;
+  padding: 15px 36px;
+}
+
+.coffee-chat__note {
+  margin-top: 14px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* =============================================
+   Footer
+   ============================================= */
+.footer {
+  background: var(--blue-900);
+  padding: 24px 20px;
+  text-align: center;
+}
+
+.footer__copy {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.4);
+  letter-spacing: 0.04em;
+}
+
+/* =============================================
+   반응형 (넓은 화면)
+   ============================================= */
+@media (min-width: 481px) {
+  body {
+    box-shadow: 0 0 60px rgba(37, 99, 235, 0.1);
+  }
+
+  .hero__title {
+    font-size: 36px;
+  }
+
+  .coffee-chat__title {
+    font-size: 32px;
+  }
+}
